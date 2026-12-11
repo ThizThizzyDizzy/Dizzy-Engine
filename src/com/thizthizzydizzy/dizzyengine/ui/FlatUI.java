@@ -4,6 +4,7 @@ import com.thizthizzydizzy.dizzyengine.DizzyEngine;
 import com.thizthizzydizzy.dizzyengine.debug.performance.PerformanceTracker;
 import com.thizthizzydizzy.dizzyengine.graphics.Renderer;
 import org.joml.Matrix4f;
+import static org.lwjgl.glfw.GLFW.GLFW_RELEASE;
 import org.joml.Vector2d;
 import org.joml.Vector2i;
 public class FlatUI extends UILayer{
@@ -41,6 +42,7 @@ public class FlatUI extends UILayer{
             if(cursorPosition[id]==null)cursorPosition[id] = new Vector2d();
         }else{
             cursorPosition[id] = null;
+            if(menu!=null)menu.onCursorFocusLost(id);
         }
     }
     @Override
@@ -55,15 +57,24 @@ public class FlatUI extends UILayer{
     }
     @Override
     protected void onMouseButton(int id, int button, int action, int mods){
-        if(menu!=null)menu.onMouseButton(id, cursorPosition[id], button, action, mods);
+        if(menu==null)return;
+        Vector2d pos = cursorPosition[id];
+        if(pos==null){
+            // Window decorations can emit releases after the cursor leaves.
+            // Clear hover, but release a pressed control without activating it.
+            menu.onCursorFocusLost(id);
+            if(action!=GLFW_RELEASE)return;
+            pos = new Vector2d(Double.NaN, Double.NaN);
+        }
+        menu.onMouseButton(id, pos, button, action, mods);
     }
     @Override
     protected void onScroll(int id, double xoffset, double yoffset){
-        if(menu!=null)menu.onScroll(id, cursorPosition[id], xoffset, yoffset);
+        if(menu!=null&&cursorPosition[id]!=null)menu.onScroll(id, cursorPosition[id], xoffset, yoffset);
     }
     @Override
     protected void onDrop(int id, int count, long names){
-        if(menu!=null)menu.onDrop(id, cursorPosition[id], count, names);
+        if(menu!=null&&cursorPosition[id]!=null)menu.onDrop(id, cursorPosition[id], count, names);
     }
     @Override
     protected void onJoystick(int id, int jid, int event){
