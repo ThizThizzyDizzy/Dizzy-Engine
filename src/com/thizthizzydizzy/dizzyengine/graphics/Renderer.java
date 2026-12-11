@@ -1099,6 +1099,8 @@ public class Renderer{
         model(new Matrix4f());
     }
     private static Matrix4f lastView = new Matrix4f();
+    public static Matrix4f getViewMatrix(){ return new Matrix4f(lastView); }
+    public static Matrix4f getProjectionMatrix(){ return new Matrix4f(lastProjection); }
     public static void view(Matrix4f matrix){
         setExactView(applyViewMatrixPreProcessors(new Matrix4f(matrix)));
     }

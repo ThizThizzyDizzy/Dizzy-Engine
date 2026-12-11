@@ -3,6 +3,7 @@ import static com.thizthizzydizzy.dizzyengine.platform.GL.*;
 import com.thizthizzydizzy.dizzyengine.ResourceManager;
 import com.thizthizzydizzy.dizzyengine.debug.performance.PerformanceTracker;
 import com.thizthizzydizzy.dizzyengine.graphics.Material;
+import com.thizthizzydizzy.dizzyengine.graphics.composite.CompositeRenderable;
 import com.thizthizzydizzy.dizzyengine.graphics.Renderer;
 import com.thizthizzydizzy.dizzyengine.graphics.image.Color;
 import com.thizthizzydizzy.dizzyengine.graphics.mesh.Triangle;
@@ -24,7 +25,7 @@ public class Batch implements AutoCloseable{
         this.material = material;
     }
     public boolean matches(WorldObject object){
-        if(type==BatchType.INDIVIDUAL)return false;
+        if(type==BatchType.INDIVIDUAL || (object instanceof CompositeRenderable composite && composite.usesComposite()))return false;
 
         if(!(object instanceof Instanceable))return false;
 
@@ -183,6 +184,7 @@ public class Batch implements AutoCloseable{
             glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 1, extraDataSSBO);
         glBindVertexArray(vao);
         glDrawElementsInstanced(GL_TRIANGLES, tris*Triangle.SIZE, GL_UNSIGNED_INT, 0, objects.size());
+        com.thizthizzydizzy.dizzyengine.debug.performance.InstanceDiagnostics.record(type,objects);
         PerformanceTracker.incrementCounter("glDrawElementsInstanced ("+objects.getFirst().getClass().getSimpleName()+" x"+objects.size()+")");
         glBindVertexArray(0);
         glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);

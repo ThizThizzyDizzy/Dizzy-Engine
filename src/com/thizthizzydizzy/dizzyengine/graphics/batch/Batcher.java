@@ -1,5 +1,6 @@
 package com.thizthizzydizzy.dizzyengine.graphics.batch;
 import com.thizthizzydizzy.dizzyengine.DizzyEngine;
+import com.thizthizzydizzy.dizzyengine.graphics.composite.CompositeRenderable;
 import com.thizthizzydizzy.dizzyengine.logging.Logger;
 import com.thizthizzydizzy.dizzyengine.world.object.WorldObject;
 import java.util.ArrayList;
@@ -17,7 +18,9 @@ public class Batcher implements AutoCloseable{
             if(!object.isStatic())continue;
             if(object.isDirty()){
                 for(var batch : staticBatches){
-                    if(batch.matches(object)){
+                    // Invalidate the former batch even if eligibility changed,
+                    // and compatible batches when a dirty/new object joins them.
+                    if(batch.objects.contains(object)||batch.matches(object)){
                         batch.dirty = true;
                         break;
                     }
@@ -72,7 +75,7 @@ public class Batcher implements AutoCloseable{
             }
             if(targetBatch==null){
                 BatchType type = object.isStatic()?BatchType.STATIC_INSTANCED:BatchType.DYNAMIC_INSTANCED;
-                if(object.getMaterial()==null||!(object instanceof Instanceable))type = BatchType.INDIVIDUAL;
+                if((object instanceof CompositeRenderable composite && composite.usesComposite())||object.getMaterial()==null||!(object instanceof Instanceable))type = BatchType.INDIVIDUAL;
                 targetBatch = new Batch(type, object.getMaterial());
                 newBatches.add(targetBatch);
             }

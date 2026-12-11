@@ -8,6 +8,13 @@ import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 import org.lwjgl.opengl.GL31;
 final class DesktopGL implements GLBackend {
+    public boolean supportsTimestampQueries() { return org.lwjgl.opengl.GL.getCapabilities().OpenGL33; }
+    public int glGenQueries() { return GL15.glGenQueries(); }
+    public void glQueryCounter(int query, int target) { org.lwjgl.opengl.GL33.glQueryCounter(query, target); }
+    public int glGetQueryObjecti(int query, int pname) { return GL15.glGetQueryObjecti(query, pname); }
+    public long glGetQueryObjectui64(int query, int pname) { return org.lwjgl.opengl.GL33.glGetQueryObjectui64(query, pname); }
+    public void glDeleteQueries(int query) { GL15.glDeleteQueries(query); }
+
     public int glGenVertexArrays() { return GL30.glGenVertexArrays(); }
     public int glGenBuffers() { return GL15.glGenBuffers(); }
     public int glGenTextures() { return GL11.glGenTextures(); }
@@ -46,13 +53,16 @@ final class DesktopGL implements GLBackend {
     public void glEnable(int cap) { GL11.glEnable(cap); }
     public void glDisable(int cap) { GL11.glDisable(cap); }
     public boolean glIsEnabled(int cap) { return GL11.glIsEnabled(cap); }
+    public void glBlendFuncSeparate(int srcRGB, int dstRGB, int srcAlpha, int dstAlpha) { org.lwjgl.opengl.GL14.glBlendFuncSeparate(srcRGB, dstRGB, srcAlpha, dstAlpha); }
     public void glBlendFunc(int sfactor, int dfactor) { GL11.glBlendFunc(sfactor, dfactor); }
     public void glColorMask(boolean red, boolean green, boolean blue, boolean alpha) { GL11.glColorMask(red, green, blue, alpha); }
+    public void glDepthFunc(int func) { GL11.glDepthFunc(func); }
     public void glDepthMask(boolean flag) { GL11.glDepthMask(flag); }
     public void glStencilMask(int mask) { GL11.glStencilMask(mask); }
     public void glStencilFunc(int func, int ref, int mask) { GL11.glStencilFunc(func, ref, mask); }
     public void glStencilOp(int sfail, int dpfail, int dppass) { GL11.glStencilOp(sfail, dpfail, dppass); }
     public void glScissor(int x, int y, int width, int height) { GL11.glScissor(x, y, width, height); }
+    public void glGetFloatv(int pname, float[] params) { GL11.glGetFloatv(pname, params); }
     public int glGetInteger(int pname) { return GL11.glGetInteger(pname); }
     public void glGetIntegerv(int pname, int[] params) { GL11.glGetIntegerv(pname, params); }
     public void glReadPixels(int x, int y, int width, int height, int format, int type, ByteBuffer pixels) { GL11.glReadPixels(x, y, width, height, format, type, pixels); }

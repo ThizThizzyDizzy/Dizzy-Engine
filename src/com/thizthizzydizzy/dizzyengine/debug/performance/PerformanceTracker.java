@@ -25,7 +25,10 @@ public class PerformanceTracker{
         else
             currentGroup = currentGroup.parent;
     }
+    public static void addCounter(String counter,int count){
+        if(count!=0)currentGroup.addCounter(counter,count);
+    }
     public static void incrementCounter(String counter){
-        currentGroup.addCounter(counter, 1);
+        addCounter(counter, 1);
     }
 }

@@ -8,6 +8,12 @@ public final class GL {
     private GL() {}
     public static void setBackend(GLBackend replacement) { backend = Objects.requireNonNull(replacement); }
     private static GLBackend backend() { if (backend == null) backend = new DesktopGL(); return backend; }
+    public static boolean supportsTimestampQueries() { return backend().supportsTimestampQueries(); }
+    public static int glGenQueries() { return backend().glGenQueries(); }
+    public static void glQueryCounter(int query, int target) { backend().glQueryCounter(query, target); }
+    public static int glGetQueryObjecti(int query, int pname) { return backend().glGetQueryObjecti(query, pname); }
+    public static long glGetQueryObjectui64(int query, int pname) { return backend().glGetQueryObjectui64(query, pname); }
+    public static void glDeleteQueries(int query) { backend().glDeleteQueries(query); }
     public static int glGenVertexArrays() { return backend().glGenVertexArrays(); }
     public static int glGenBuffers() { return backend().glGenBuffers(); }
     public static int glGenTextures() { return backend().glGenTextures(); }
@@ -46,13 +52,16 @@ public final class GL {
     public static void glEnable(int cap) { backend().glEnable(cap); }
     public static void glDisable(int cap) { backend().glDisable(cap); }
     public static boolean glIsEnabled(int cap) { return backend().glIsEnabled(cap); }
+    public static void glBlendFuncSeparate(int srcRGB, int dstRGB, int srcAlpha, int dstAlpha) { backend().glBlendFuncSeparate(srcRGB, dstRGB, srcAlpha, dstAlpha); }
     public static void glBlendFunc(int sfactor, int dfactor) { backend().glBlendFunc(sfactor, dfactor); }
     public static void glColorMask(boolean red, boolean green, boolean blue, boolean alpha) { backend().glColorMask(red, green, blue, alpha); }
+    public static void glDepthFunc(int func) { backend().glDepthFunc(func); }
     public static void glDepthMask(boolean flag) { backend().glDepthMask(flag); }
     public static void glStencilMask(int mask) { backend().glStencilMask(mask); }
     public static void glStencilFunc(int func, int ref, int mask) { backend().glStencilFunc(func, ref, mask); }
     public static void glStencilOp(int sfail, int dpfail, int dppass) { backend().glStencilOp(sfail, dpfail, dppass); }
     public static void glScissor(int x, int y, int width, int height) { backend().glScissor(x, y, width, height); }
+    public static void glGetFloatv(int pname, float[] params) { backend().glGetFloatv(pname, params); }
     public static int glGetInteger(int pname) { return backend().glGetInteger(pname); }
     public static void glGetIntegerv(int pname, int[] params) { backend().glGetIntegerv(pname, params); }
     public static void glReadPixels(int x, int y, int width, int height, int format, int type, ByteBuffer pixels) { backend().glReadPixels(x, y, width, height, format, type, pixels); }
@@ -76,6 +85,28 @@ public final class GL {
     public static void glUniformMatrix4fv(int location, boolean transpose, float[] value) { backend().glUniformMatrix4fv(location, transpose, value); }
     public static void glDeleteShader(int shader) { backend().glDeleteShader(shader); }
     public static void glDeleteProgram(int program) { backend().glDeleteProgram(program); }
+    public static final int GL_TIMESTAMP = 36392;
+    public static final int GL_QUERY_RESULT_AVAILABLE = 34919;
+    public static final int GL_QUERY_RESULT = 34918;
+    public static final int GL_CURRENT_PROGRAM = 35725;
+    public static final int GL_VERTEX_ARRAY_BINDING = 34229;
+    public static final int GL_ARRAY_BUFFER_BINDING = 34964;
+    public static final int GL_ACTIVE_TEXTURE = 34016;
+    public static final int GL_TEXTURE_BINDING_2D = 32873;
+    public static final int GL_BLEND_SRC_RGB = 32969;
+    public static final int GL_BLEND_DST_RGB = 32968;
+    public static final int GL_BLEND_SRC_ALPHA = 32971;
+    public static final int GL_BLEND_DST_ALPHA = 32970;
+    public static final int GL_DEPTH_FUNC = 2932;
+    public static final int GL_COLOR_WRITEMASK = 3107;
+    public static final int GL_COLOR_CLEAR_VALUE = 3106;
+    public static final int GL_READ_FRAMEBUFFER_BINDING = 36010;
+    public static final int GL_DRAW_FRAMEBUFFER = 36009;
+    public static final int GL_READ_FRAMEBUFFER = 36008;
+    public static final int GL_DEPTH_WRITEMASK = 2930;
+    public static final int GL_LEQUAL = 515;
+    public static final int GL_MAX_TEXTURE_SIZE = 3379;
+    public static final int GL_CLAMP_TO_EDGE = 33071;
     public static final int GL_ALWAYS = 519;
     public static final int GL_ARRAY_BUFFER = 34962;
     public static final int GL_BLEND = 3042;
@@ -105,6 +136,7 @@ public final class GL {
     public static final int GL_RENDERBUFFER = 36161;
     public static final int GL_REPEAT = 10497;
     public static final int GL_REPLACE = 7681;
+    public static final int GL_RGBA8 = 32856;
     public static final int GL_RGBA = 6408;
     public static final int GL_SCISSOR_TEST = 3089;
     public static final int GL_SHADER_STORAGE_BUFFER = 37074;

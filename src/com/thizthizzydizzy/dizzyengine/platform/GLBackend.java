@@ -3,6 +3,14 @@ import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;
 /** Optional graphics backend. Unsupported operations fail explicitly. */
 public interface GLBackend {
+    default boolean supportsTimestampQueries() { return false; }
+    default int glGenQueries() { throw new UnsupportedOperationException("glGenQueries"); }
+    default void glQueryCounter(int query, int target) { throw new UnsupportedOperationException("glQueryCounter"); }
+    default int glGetQueryObjecti(int query, int pname) { throw new UnsupportedOperationException("glGetQueryObjecti"); }
+    default long glGetQueryObjectui64(int query, int pname) { throw new UnsupportedOperationException("glGetQueryObjectui64"); }
+    default void glDeleteQueries(int query) { throw new UnsupportedOperationException("glDeleteQueries"); }
+
+    default void glDepthFunc(int func) { throw new UnsupportedOperationException("glDepthFunc"); }
     default int glGenVertexArrays() { throw new UnsupportedOperationException("glGenVertexArrays"); }
     default int glGenBuffers() { throw new UnsupportedOperationException("glGenBuffers"); }
     default int glGenTextures() { throw new UnsupportedOperationException("glGenTextures"); }
@@ -41,6 +49,7 @@ public interface GLBackend {
     default void glEnable(int cap) { throw new UnsupportedOperationException("glEnable"); }
     default void glDisable(int cap) { throw new UnsupportedOperationException("glDisable"); }
     default boolean glIsEnabled(int cap) { throw new UnsupportedOperationException("glIsEnabled"); }
+    default void glBlendFuncSeparate(int srcRGB, int dstRGB, int srcAlpha, int dstAlpha) { throw new UnsupportedOperationException("glBlendFuncSeparate"); }
     default void glBlendFunc(int sfactor, int dfactor) { throw new UnsupportedOperationException("glBlendFunc"); }
     default void glColorMask(boolean red, boolean green, boolean blue, boolean alpha) { throw new UnsupportedOperationException("glColorMask"); }
     default void glDepthMask(boolean flag) { throw new UnsupportedOperationException("glDepthMask"); }
@@ -48,6 +57,7 @@ public interface GLBackend {
     default void glStencilFunc(int func, int ref, int mask) { throw new UnsupportedOperationException("glStencilFunc"); }
     default void glStencilOp(int sfail, int dpfail, int dppass) { throw new UnsupportedOperationException("glStencilOp"); }
     default void glScissor(int x, int y, int width, int height) { throw new UnsupportedOperationException("glScissor"); }
+    default void glGetFloatv(int pname, float[] params) { throw new UnsupportedOperationException("glGetFloatv"); }
     default int glGetInteger(int pname) { throw new UnsupportedOperationException("glGetInteger"); }
     default void glGetIntegerv(int pname, int[] params) { throw new UnsupportedOperationException("glGetIntegerv"); }
     default void glReadPixels(int x, int y, int width, int height, int format, int type, ByteBuffer pixels) { throw new UnsupportedOperationException("glReadPixels"); }

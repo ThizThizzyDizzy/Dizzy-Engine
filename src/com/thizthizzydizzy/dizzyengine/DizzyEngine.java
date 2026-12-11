@@ -249,6 +249,7 @@ public class DizzyEngine{
         glEnable(GL_STENCIL_TEST);
         glEnable(GL_DEPTH_TEST);
         glEnable(GL_CULL_FACE);
+        if(restoring)com.thizthizzydizzy.dizzyengine.graphics.composite.CompositeManager.abandonContext();
         if(restoring)Renderer.restoreElements();
         else Renderer.initElements();
         if(restoring)Renderer.restoreDefaultShader(defaultShader);
@@ -288,6 +289,7 @@ public class DizzyEngine{
         synchronized(layers){wrapEvent(layers, layer -> layer.onScreenSize(screenSize));}
     }
     public static void renderHosted(double deltaTime){
+        com.thizthizzydizzy.dizzyengine.graphics.composite.CompositeManager.beginFrame();
         int hostFramebuffer = glGetInteger(GL_FRAMEBUFFER_BINDING);
         try{
             PerformanceTracker.reset();
@@ -433,6 +435,7 @@ public class DizzyEngine{
                 double time = glfwGetTime();
                 double deltaTime = lastFrame>-1?time-lastFrame:0;
                 lastFrame = time;
+                com.thizthizzydizzy.dizzyengine.graphics.composite.CompositeManager.beginFrame();
                 //reset rendering
                 screenBuffer.bind();
                 glViewport(0, 0, screenSize.x, screenSize.y);//TODO allow different screen size (letterboxed and/or VR)
